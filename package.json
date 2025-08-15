@@ -5,6 +5,11 @@
   "scripts": {
     "start": "expo start",
     "reset-project": "node ./scripts/reset-project.js",
+    "setup-secrets": "node ./scripts/setup-secrets.js",
+    "setup-credentials": "node ./scripts/setup-credentials.js",
+    "setup-keystore": "node ./scripts/setup-keystore.js",
+    "setup-github-secrets": "node ./scripts/setup-github-secrets.js",
+    "deploy-to-store": "node ./scripts/deploy-to-store.js",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
@@ -36,7 +41,9 @@
     "react-native-safe-area-context": "5.4.0",
     "react-native-screens": "~4.11.1",
     "react-native-web": "~0.20.0",
-    "react-native-webview": "13.13.5"
+    "react-native-webview": "13.13.5",
+    "expo-updates": "~0.28.17",
+    "expo-dev-client": "~5.2.4"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

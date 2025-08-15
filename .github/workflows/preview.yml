@@ -1,0 +1,29 @@
+name: Preview (EAS Build + Update)
+on:
+  push:
+    branches: [develop]
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - run: npm ci
+
+      # Đăng nhập EAS CLI trong CI
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      # Build nội bộ cho QA
+      - run: eas build --profile preview --platform android --non-interactive
+      
+      # Đẩy OTA vào channel preview (nhánh develop đã được channel:edit)
+      - run: eas update --auto --non-interactive

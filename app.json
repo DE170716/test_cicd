@@ -9,9 +9,11 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
+      "bundleIdentifier": "com.company.myapp",
       "supportsTablet": true
     },
     "android": {
+      "package": "com.company.myapp",
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
@@ -37,6 +39,21 @@
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "3adf1599-c057-49e2-a649-746cb8ba6f7f"
+      },
+      "apiBaseUrl": "https://api.example.com",
+      "apiKey": "",
+      "environment": "development"
+    },
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/3adf1599-c057-49e2-a649-746cb8ba6f7f"
     }
   }
 }

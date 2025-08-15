@@ -1,0 +1,29 @@
+name: Release (EAS Build + Auto Submit + Update)
+on:
+  push:
+    tags: ['v*']
+    branches: [main]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - run: npm ci
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      # Build & auto-submit lên Store theo submit profile cùng tên
+      - run: eas build --platform all --profile production --auto-submit --non-interactive
+
+      # Sau khi build, publish OTA lên production
+      - run: eas update --auto --non-interactive
