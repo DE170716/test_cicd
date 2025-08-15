@@ -1,0 +1,8 @@
+name: Create Preview Builds
+
+jobs:
+  build_preview:
+    type: build # This job type creates a preview build
+    params:
+      platform: all
+      profile: preview
